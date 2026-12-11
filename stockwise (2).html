@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>StockWise</title>
+<meta name="claude:search" content="StockWise is an inventory and expiration tracker for small sari-sari stores. Add products with expiry batches, record sales and restocks, and see low-stock, expiring and slow-moving items. Exports CSV reports. Clean green SaaS dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pr:#14532d;--on:#fff;--sec:#dcfce7;--bg:#fafaf7;--cd:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--wa:#f59e0b;--da:#dc2626;--sh:0 1px 3px rgba(15,23,42,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pr:#4ade80;--on:#052e16;--sec:#14532d;--bg:#0f172a;--cd:#1e293b;--tx:#e2e8f0;--mu:#94a3b8;--bd:#334155;color-scheme:dark}}
+:root[data-theme="dark"]{--pr:#4ade80;--on:#052e16;--sec:#14532d;--bg:#0f172a;--cd:#1e293b;--tx:#e2e8f0;--mu:#94a3b8;--bd:#334155;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cd)}
+aside{position:fixed;left:0;top:0;bottom:0;width:232px;background:var(--cd);border-right:1px solid var(--bd);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;z-index:40;transition:transform .2s;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--pr);padding:4px 8px 14px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--mu)}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--tx);text-decoration:none;font-weight:500;min-height:44px}
+nav a:hover{background:var(--bg)}nav a.on{background:var(--sec);color:var(--pr);box-shadow:inset 3px 0 var(--pr)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sn{margin-top:auto;font-size:12px;color:var(--mu);padding:8px}
+main{margin-left:232px;padding:24px;max-width:1240px}
+.top{display:none}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--mu);margin:0 0 16px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-bottom:14px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:var(--sh);min-width:0}
+.k{font-size:26px;font-weight:700}.kl{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#b91c1c}.mu{background:#e2e8f0;color:#475569}.info{background:#dbeafe;color:#1e40af}
+.btn{background:var(--pr);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.btn.s{background:transparent;color:var(--pr);border:1px solid var(--bd)}.btn.d{background:var(--da);color:#fff}.btn.sm{padding:5px 10px;min-height:36px;font-size:13px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);width:100%;min-height:44px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tb input,.tb select{width:auto;flex:1;min-width:140px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--cd);border-radius:16px;padding:20px;max-width:540px;width:100%;max-height:92%;overflow:auto}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:10px;color:#fff;background:var(--pr);max-width:90%;font-weight:600}
+#t.bad{background:var(--da)}
+.empty{padding:22px;text-align:center;color:var(--mu)}
+.br{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.br span{width:110px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br i{display:block;height:10px;border-radius:5px;background:var(--pr)}
+.dn{width:120px;height:120px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle 36px,transparent 98%,#000);mask:radial-gradient(circle 36px,transparent 98%,#000)}
+.lg{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.lg div{font-size:13px}.lg em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.note{background:var(--sec);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+@media(max-width:860px){aside{transform:translateX(-100%)}body.nv aside{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}main{margin-left:0;padding:14px}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--cd);margin:-14px -14px 14px;padding:8px 14px;border-bottom:1px solid var(--bd);z-index:20;font-weight:700;color:var(--pr)}.r2{grid-template-columns:1fr}}
+:root{--em:#16a34a;--teal:#0d9488;--o:#f97316;--y:#fef3c7;--rd:#fee2e2;--sk:#e0f2fe;--lv:#f3e8ff}
+body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,.brand,.k{font-family:Rubik,system-ui,sans-serif}
+.gl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:14px 12px 4px}
+nav a{transition:background .18s,transform .18s}nav a:hover{transform:translateX(3px)}
+tbody tr{transition:background .15s}tbody tr:hover{background:var(--sec)}
+.btn,.b,.c,.kc{transition:transform .18s,box-shadow .18s,filter .18s}.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.95)}.b:hover{transform:scale(1.07)}
+.kc:hover,.g2>.c:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,83,45,.14)}
+.g>.c{border-top:4px solid var(--em)}.g>.c:nth-child(3n+2){border-top-color:var(--teal)}.g>.c:nth-child(3n){border-top-color:var(--o)}
+.kc{background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--a);border-radius:14px;padding:16px;box-shadow:var(--sh)}
+.kc .ic{display:inline-flex;padding:8px;border-radius:10px;background:var(--ab);color:var(--a);margin-bottom:6px}.kd{font-size:12px;color:var(--mu)}
+.kc.s1{--a:#0369a1;--ab:var(--sk)}.kc.s2{--a:#15803d;--ab:var(--sec)}.kc.s3{--a:#b45309;--ab:var(--y)}.kc.s4{--a:#c2410c;--ab:#ffedd5}.kc.s5{--a:var(--da);--ab:var(--rd)}.kc.s6{--a:#7e22ce;--ab:var(--lv)}
+.wel{background:var(--pr);color:var(--on);border-radius:16px;padding:20px;margin-bottom:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.wel h1{margin:0}.wel p{margin:4px 0 0;opacity:.92;max-width:520px}.wel .btn{background:var(--cd);color:var(--pr);text-decoration:none;display:inline-flex;align-items:center}.wel input{width:160px;min-height:32px;padding:3px 8px;background:transparent;color:inherit;border-color:currentColor}
+#rdr{width:100%;max-width:420px;min-height:220px;border-radius:14px;overflow:hidden;background:#0f172a;margin:0 auto 10px;position:relative}
+#rdr::after{content:"";position:absolute;inset:25% 12%;border:3px solid var(--em);border-radius:12px;pointer-events:none}
+.ok-i{display:flex;gap:8px;align-items:center;color:var(--em);font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes fi{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}}@keyframes gw{from{transform:scaleX(0)}}@keyframes sh{to{background-position:-200% 0}}
+#main>*,#res>*{animation:up .28s ease both}.ov{animation:fi .2s}.md{animation:pop .22s ease}#t{animation:fi .25s}.br i{transform-origin:left;animation:gw .7s ease both}.dn{animation:fi .8s}
+.sk{height:96px;border-radius:14px;background:linear-gradient(90deg,var(--bd),var(--bg),var(--bd));background-size:200% 100%;animation:sh 1.1s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600&display=swap"><script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script></head><body>
+<aside><div class="brand"><svg class="i" style="width:30px;height:30px" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><div>StockWise<small>Smarter Stock Management, Less Waste.</small></div></div><nav id="nav"></nav><div class="sn">Helping small community stores monitor inventory, prevent product waste, and make smarter restocking decisions.</div></aside>
+<main><div class="top"><button class="btn s sm" data-a="menu" aria-label="Open menu">Menu</button>StockWise</div><div id="main"></div></main>
+<div id="modal"></div><div id="t" hidden></div>
+<script>
+const D=864e5,$=s=>document.querySelector(s),NV=[['dash','Dashboard','M3 3h8v10H3zM13 3h8v6h-8zM13 13h8v8h-8zM3 17h8v4H3z'],['prod','Products','M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],['exp','Expiration Monitor','M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2'],['low','Low Stock','M12 3l10 18H2zM12 10v4M12 17.5v.01'],['slow','Slow-Moving Products','M3 7l6 6 4-4 8 8M21 11v6h-6'],['sales','Sales','M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6'],['rest','Restocking','M12 5v14M5 12h14M3 3h18v18H3z'],['rep','Reports','M4 20V10M10 20V4M16 20v-8M22 20H2'],['prefs','Settings','M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4']],
+CATS=['Drinks','Snacks','Noodles','Canned Goods','Coffee & Milk','Biscuits','Other'];
+const peso=n=>'₱'+(+n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}),pz=n=>({h:peso(n),t:+n});
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const addD=n=>iso(+today()+n*D),dl=s=>Math.round((new Date(s+'T00:00:00')-today())/D);
+const fd=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):'—';
+const dt=d=>d==null?'—':d<0?-d+'d ago':d==0?'Today':d+'d left';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const bh=(t,c)=>`<span class="b ${c}">${esc(t)}</span>`,bd=(t,c)=>({h:bh(t,c),t});
+function seed(){const S={p:[],sales:[],rs:[],act:[],set:{crit:7,warn:30,win:30,fast:10,norm:3}};
+[['Coca-Cola 500ml','Drinks',20,16,12,[[48,120]],[[1,6],[2,5],[4,8],[6,6],[9,7],[13,5],[20,6]]],
+['Royal 500ml','Drinks',20,16,12,[[30,90]],[[3,3],[12,2],[22,3]]],
+['Sprite 500ml','Drinks',20,16,12,[],[[1,3],[3,4]]],
+['Lucky Me Pancit Canton','Noodles',16,13,20,[[34,150],[60,260]],[[1,10],[2,8],[3,9],[5,12],[7,8],[10,9],[14,11],[21,10]]],
+['Piattos','Snacks',10,8,15,[[12,5],[20,70]],[[1,4],[3,5],[6,3],[10,4]]],
+['Chippy','Snacks',8,6,15,[[40,20]],[[16,2]]],
+['SkyFlakes','Biscuits',8,6,12,[[6,-12],[30,120]],[[2,3],[7,4],[15,3]]],
+['Century Tuna 155g','Canned Goods',38,32,10,[[25,400]],[[3,2],[8,3],[15,2],[24,2]]],
+['Ligo Sardines 155g','Canned Goods',24,19,10,[[4,380]],[[1,3],[2,2],[4,3],[6,2],[9,2],[12,3],[17,2]]],
+['Bear Brand 33g','Coffee & Milk',15,12,12,[[24,25]],[[2,3],[5,2],[9,4],[15,3]]],
+['Kopiko Brown 25g','Coffee & Milk',9,7,30,[[60,200]],[[1,9],[2,6],[3,10],[4,8],[7,9],[10,10],[16,8]]],
+['Nescafe 3in1 Original','Coffee & Milk',8,6,20,[[40,210]],[]],
+['Milo 24g','Coffee & Milk',9,7,15,[[30,160]],[[38,2]]],
+['Corned Beef 150g','Canned Goods',45,38,8,[[14,520]],[[41,1]]],
+['Great Taste Instant Coffee','Coffee & Milk',7,5,20,[[26,300]],[[6,3],[14,4],[23,3]]]
+].forEach(([name,cat,price,cost,min,bs,ss])=>{const p={id:uid(),name,cat,desc:'',price,cost,min,added:addD(-45),sample:1,b:bs.map(([q,o])=>({id:uid(),q,e:addD(o)}))};S.p.push(p);ss.forEach(([a,q])=>S.sales.push({id:uid(),pid:p.id,n:name,q,d:addD(-a),t:q*price,sample:1}))});
+S.act.push({t:new Date().toISOString(),m:'Sample data loaded'});return S}
+let S=(()=>{try{const r=localStorage.getItem('sw1');if(r)return JSON.parse(r)}catch(e){}return seed()})(),cur='dash',csvs={},DL=null,X={q:'',cat:'',st:'',sort:'name',es:'',mv:'',from:addD(-30),to:addD(0)};
+try{window.claude&&claude.use('downloads').then(x=>DL=x,()=>{})}catch(e){}
+S.cu=S.cu||[];S.cl=S.cl||[];
+const save=()=>{try{localStorage.setItem('sw1',JSON.stringify(S))}catch(e){}};
+const log=m=>{S.act.unshift({t:new Date().toISOString(),m});S.act=S.act.slice(0,60)};
+const commit=()=>{S.p.forEach(p=>p.b=p.b.filter(b=>b.q>0));save();draw()};
+const T=()=>S.set,live=p=>p.b.filter(b=>b.q>0),tot=p=>p.b.reduce((a,b)=>a+b.q,0);
+const avail=p=>live(p).filter(b=>!b.e||dl(b.e)>=0).reduce((a,b)=>a+b.q,0);
+const est=d=>d<0?['Expired','bad']:d<=T().crit?['Critical','bad']:d<=T().warn?['Warning','warn']:['Safe','ok'];
+const ex=p=>{const l=live(p).filter(b=>b.e).sort((a,b)=>a.e<b.e?-1:1)[0];if(!l)return{s:'No expiry',c:'mu',d:null,e:''};const d=dl(l.e),[s,c]=est(d);return{s,c,d,e:l.e}};
+const stk=p=>{const t=tot(p);return t<=0?['Out of Stock','bad']:t<=p.min?['Low Stock','warn']:['In Stock','ok']};
+const mv=p=>{const ss=S.sales.filter(x=>x.pid==p.id);if(!ss.length)return{s:'No Sales Recorded',c:'mu',u:0,tu:0,l:''};const f=addD(-T().win),u=ss.filter(x=>x.d>=f).reduce((a,x)=>a+x.q,0),tu=ss.reduce((a,x)=>a+x.q,0),l=ss.map(x=>x.d).sort().pop(),[s,c]=u>=T().fast?['Fast-Moving','ok']:u>=T().norm?['Normal-Moving','info']:['Slow-Moving','warn'];return{s,c,u,tu,l}};
+const sts=p=>{const e=ex(p);return[stk(p)[0],e.s,['Critical','Warning'].includes(e.s)?'Nearing Expiration':'']};
+const batches=()=>{const r=[];S.p.forEach(p=>live(p).forEach(b=>{if(b.e){const d=dl(b.e),[s,c]=est(d);r.push({p,b,d,s,c})}}));return r.sort((a,b)=>a.d-b.d)};
+const sm=p=>p.sample?' '+`<span class="b mu" title="Example data. Remove it in Settings.">Sample</span>`:'';
+const cell=v=>v&&v.h!==undefined?v.h:esc(v),txt=v=>v&&v.h!==undefined?v.t:v;
+function tbl(hd,rows,key,empty){if(!rows.length)return`<div class="empty">${esc(empty||'Nothing here yet.')}</div>`;if(key)csvs[key]=[hd,...rows.map(r=>r.map(txt))];
+return`<div class="tw"><table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const hd=(t,s,x='')=>`<div class="ph"><div><h1>${t}</h1><p class="sub">${s}</p></div>${x}</div>`;
+const card=(t,b,x='')=>`<div class="c"><h2>${t}${x}</h2>${b}</div>`;
+const kp=(l,v,tip,c)=>`<div class="c" title="${esc(tip)}"><div class="kl">${l}</div><div class="k" ${c?`style="color:var(--${c})"`:''}>${v}</div></div>`;
+const opts=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('');
+const pOpts=(f,sel)=>S.p.slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(f||(()=>1)).map(p=>`<option value="${p.id}" ${p.id==sel?'selected':''}>${esc(p.name)} (${avail(p)} available)</option>`).join('');
+const csvBtn=k=>`<button class="btn s sm" data-a="csv" data-k="${k}">Export CSV</button>`;
+const bars=(a,m)=>a.map(([l,v])=>`<div class="br"><span title="${esc(l)}">${esc(l)}</span><i style="width:${Math.max(2,v/m*100)}%;max-width:calc(100% - 150px)"></i>${v}</div>`).join('');
+const V={};
+V.dash=()=>{const P=S.p,bs=batches(),pe=P.map(ex),cnt={Expired:0,Critical:0,Warning:0,Safe:0};bs.forEach(x=>cnt[x.s]++);
+const low=P.filter(p=>stk(p)[0]!='In Stock'),slow=P.filter(p=>['Slow-Moving','No Sales Recorded'].includes(mv(p).s)),cats={};P.forEach(p=>cats[p.cat]=(cats[p.cat]||0)+tot(p));
+const tn=Object.values(cnt).reduce((a,b)=>a+b,0)||1,col={Expired:'#dc2626',Critical:'#f97316',Warning:'#f59e0b',Safe:'#16a34a'};let a=0;const cg=Object.keys(cnt).map(k=>{const s=a;a+=cnt[k]/tn*100;return`${col[k]} ${s}% ${a}%`}).join(',');
+const ca=Object.entries(cats).sort((x,y)=>y[1]-x[1]);
+return hd('Dashboard','Your store at a glance.')+(P.some(p=>p.sample)?`<div class="note">You are looking at <b>sample data</b> (marked “Sample”). Add your own products any time, then remove the samples in Settings.</div>`:'')+
+`<div class="g">${kp('Total Products',P.length,'Different products in your store')}${kp('Total Stock',P.reduce((a,p)=>a+tot(p),0),'All pieces on your shelves')}${kp('Low Stock',low.length,'Products at or below their minimum, including sold-out ones','wa')}${kp('Nearing Expiration',pe.filter(e=>['Critical','Warning'].includes(e.s)).length,'Products with a batch expiring within '+T().warn+' days','wa')}${kp('Expired',pe.filter(e=>e.s=='Expired').length,'Products with an expired batch still in stock','da')}${kp('Slow-Moving',slow.length,'Products that sell rarely or never','mu')}</div>`+
+`<div class="g2">${card('Inventory Overview',`<div class="lg"><div class="dn" style="background:conic-gradient(${cg})"></div><div>${Object.keys(cnt).map(k=>`<div><em style="background:${col[k]}"></em>${k}: ${cnt[k]} batches</div>`).join('')}</div></div><h2 style="margin-top:16px">Stock by category</h2>${ca.length?bars(ca,ca[0][1]||1):'<div class="empty">No products yet.</div>'}`)}
+${card('Expiration Alerts',tbl(['Product','Qty','Expires','Status'],bs.filter(x=>x.s!='Safe').slice(0,6).map(x=>[x.p.name,x.b.q,fd(x.b.e),bd(x.s+' · '+dt(x.d),x.c)]),0,'No products are close to expiring. 🎉'),`<a href="#exp" style="float:right;font-size:13px;color:var(--pr)">See all</a>`)}</div>`+
+`<div class="g2">${card('Low Stock Alerts',tbl(['Product','Stock','Min','Status'],low.slice(0,6).map(p=>[p.name,tot(p),p.min,bd(...stk(p))]),0,'All products have enough stock.'),`<a href="#low" style="float:right;font-size:13px;color:var(--pr)">See all</a>`)}
+${card('Slow-Moving Products',tbl(['Product','Stock','Last sale'],slow.slice(0,6).map(p=>[p.name,tot(p),fd(mv(p).l)]),0,'Everything is selling well.'),`<a href="#slow" style="float:right;font-size:13px;color:var(--pr)">See all</a>`)}</div>`+
+card('Recent Activities',tbl(['When','What happened'],S.act.slice(0,8).map(x=>[fd(iso(x.t)),x.m]),0,'No activity yet.'))};
+const prodTbl=()=>{const f=X.q.toLowerCase();let r=S.p.filter(p=>p.name.toLowerCase().includes(f)&&(!X.cat||p.cat==X.cat)&&(!X.st||sts(p).includes(X.st)));
+const k={name:(a,b)=>a.name.localeCompare(b.name),qty:(a,b)=>tot(a)-tot(b),price:(a,b)=>a.price-b.price,exp:(a,b)=>(ex(a).e||'9')<(ex(b).e||'9')?-1:1};r.sort(k[X.sort]);
+return tbl(['Product','Category','Price','Stock / Min','Stock','Next expiry','Expiry',''],r.map(p=>{const e=ex(p);return[{h:esc(p.name)+sm(p),t:p.name},p.cat,pz(p.price),tot(p)+' / '+p.min,bd(...stk(p)),e.e?fd(e.e)+' ('+dt(e.d)+')':'—',bd(e.s=='Critical'||e.s=='Warning'?'Nearing: '+dt(e.d):e.s,e.c),{h:`<button class="btn s sm" data-a="view" data-id="${p.id}">View</button> <button class="btn s sm" data-a="edit" data-id="${p.id}">Edit</button> <button class="btn d sm" data-a="del" data-id="${p.id}">Delete</button>`,t:''}]}),0,'No products found. Click “Add product” to start.')};
+V.prod=()=>hd('Products','Everything you sell. Each product can have several batches with different expiry dates.',`<button class="btn" data-a="edit">+ Add product</button>`)+`<div class="tb"><input data-k="q" placeholder="Search by name…" value="${esc(X.q)}" aria-label="Search"><select data-k="cat" aria-label="Category"><option value="">All categories</option>${opts(CATS,X.cat)}</select><select data-k="st" aria-label="Status"><option value="">All statuses</option>${opts(['In Stock','Low Stock','Out of Stock','Nearing Expiration','Expired'],X.st)}</select><select data-k="sort" aria-label="Sort">${['name','qty','price','exp'].map(v=>`<option value="${v}" ${X.sort==v?'selected':''}>Sort: ${{name:'Name',qty:'Quantity',price:'Price',exp:'Expiration date'}[v]}</option>`).join('')}</select></div><div class="c" id="res">${prodTbl()}</div>`;
+const expTbl=()=>tbl(['Product','Batch qty','Expiry date','Days left','Status',''],batches().filter(x=>!X.es||x.s==X.es).map(x=>[x.p.name,x.b.q,fd(x.b.e),dt(x.d),bd(x.s,x.c),{h:x.s=='Expired'?`<button class="btn d sm" data-a="wo" data-p="${x.p.id}" data-b="${x.b.id}">Remove expired</button>`:'',t:''}]),'expiry','No batches match this filter.');
+V.exp=()=>hd('Expiration Monitor','Status is worked out from today’s date, so it is always up to date.')+`<div class="note"><b>Expired</b> = past the date · <b>Critical</b> = within ${T().crit} days · <b>Warning</b> = within ${T().warn} days · <b>Safe</b> = more than ${T().warn} days</div><div class="tb"><select data-k="es" aria-label="Filter">${'<option value="">All batches</option>'+opts(['Expired','Critical','Warning','Safe'],X.es)}</select>${csvBtn('expiry')}</div><div class="c" id="res">${expTbl()}</div>`;
+const advice=p=>{const m=mv(p),n=Math.max(1,p.min*2-tot(p)),xs=live(p).some(b=>b.e&&dl(b.e)<0);return(xs?'Remove the expired batch first. ':'')+(['Slow-Moving','No Sales Recorded'].includes(m.s)?'Sells slowly. Buy only about '+Math.max(1,Math.min(n,p.min))+' or skip.':'Buy about '+n+' pcs.')};
+V.low=()=>{const l=S.p.filter(p=>stk(p)[0]!='In Stock').sort((a,b)=>tot(a)-tot(b));return hd('Low Stock','Products at or below their minimum level.',csvBtn('low'))+`<div class="c">${tbl(['Product','Current','Minimum','Status','Advice',''],l.map(p=>[p.name,tot(p),p.min,bd(...stk(p)),advice(p),{h:`<button class="btn sm" data-a="rs" data-id="${p.id}">Restock</button>`,t:''}]),'low','Nothing is running low. Nice!')}</div>`};
+const slowTbl=()=>{const m=Math.max(1,...S.p.map(p=>mv(p).u));return tbl(['Product','Stock','Units sold (all time)','Sold last '+T().win+'d','Last sale','Activity','Movement'],S.p.map(p=>[p,mv(p)]).filter(([p,v])=>!X.mv||v.s==X.mv).sort((a,b)=>a[1].u-b[1].u).map(([p,v])=>[p.name,tot(p),v.tu,v.u,fd(v.l),{h:`<i style="display:inline-block;height:8px;width:${v.u/m*80}px;background:var(--pr);border-radius:4px"></i>`,t:v.u},bd(v.s,v.c)]),'slow','No products match.')};
+V.slow=()=>hd('Slow-Moving Products','Find out what is not selling before it expires.',csvBtn('slow'))+`<div class="note"><b>How we decide</b> (last ${T().win} days): ${T().fast}+ pcs sold = Fast-Moving · ${T().norm}–${T().fast-1} = Normal-Moving · fewer than ${T().norm} = Slow-Moving · no sale ever recorded = No Sales Recorded. You can change these in Settings.</div><div class="tb"><select data-k="mv" aria-label="Filter"><option value="">All products</option>${opts(['Fast-Moving','Normal-Moving','Slow-Moving','No Sales Recorded'],X.mv)}</select></div><div class="c" id="res">${slowTbl()}</div>`;
+V.sales=()=>hd('Sales','Record what you sold. Stock goes down automatically (earliest expiry first).')+`<div class="g2">${card('Record a sale',`<form data-f="sale"><label>Product</label><select name="pid" required>${pOpts(p=>avail(p)>0)||''}</select><div class="r2"><div><label>Quantity sold</label><input name="q" type="number" min="1" step="1" required></div><div><label>Date</label><input name="d" type="date" value="${addD(0)}" max="${addD(0)}" required></div></div><div class="acts"><button class="btn">Record sale</button></div></form>`)}${card('Today',kp('Sales today',peso(S.sales.filter(x=>x.d==addD(0)).reduce((a,x)=>a+x.t,0)),'')+'')}</div>`+card('Sales history',tbl(['Date','Product','Qty','Total'],S.sales.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,100).map(x=>[fd(x.d),x.n,x.q,pz(x.t)]),0,'No sales recorded yet.'));
+V.rest=()=>{const l=S.p.filter(p=>stk(p)[0]!='In Stock'),pre=X.pre||'';X.pre='';return hd('Restocking','Record new stock. Every delivery becomes a new batch with its own expiry date.')+`<div class="g2">${card('Record new stock',`<form data-f="rs"><label>Product</label><select name="pid" required>${pOpts(0,pre)}</select><div class="r2"><div><label>Quantity bought</label><input name="q" type="number" min="1" step="1" required></div><div><label>Expiry date</label><input name="e" type="date" min="${addD(1)}"></div><div><label>Cost per piece (optional)</label><input name="c" type="number" min="0" step="0.01"></div><div><label>Date bought</label><input name="d" type="date" value="${addD(0)}" max="${addD(0)}" required></div></div><div class="acts"><button class="btn">Add stock</button></div></form>`)}${card('Needs restocking',tbl(['Product','Stock','Advice'],l.map(p=>[p.name,tot(p)+' / '+p.min,advice(p)]),0,'Nothing needs restocking right now.'))}</div>`+card('Restocking history',tbl(['Date','Product','Qty','Expiry'],S.rs.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,60).map(x=>[fd(x.d),x.n,x.q,fd(x.e)]),0,'No restocking recorded yet.'))};
+const repBody=()=>{const{from:f,to:t}=X,P=S.p,sl=S.sales.filter(x=>x.d>=f&&x.d<=t),rs=S.rs.filter(x=>x.d>=f&&x.d<=t),byD={};sl.forEach(x=>byD[x.d]=(byD[x.d]||0)+x.t);const dd=Object.entries(byD).sort();
+const sec=(t,k,b)=>card(t,b,csvBtn(k).replace('class="btn','style="float:right" class="btn'));
+return`<div class="g">${kp('Products',P.length,'')}${kp('Stock value (at cost)',peso(P.reduce((a,p)=>a+tot(p)*(p.cost||0),0)),'')}${kp('Sales in range',peso(sl.reduce((a,x)=>a+x.t,0)),'')}${kp('Units sold',sl.reduce((a,x)=>a+x.q,0),'')}</div>`+
+sec('Inventory summary','inventory',tbl(['Product','Category','Stock','Min','Price','Stock status'],P.map(p=>[p.name,p.cat,tot(p),p.min,pz(p.price),bd(...stk(p))]),'inventory'))+'<br>'+
+sec('Expiration report','expiry',tbl(['Product','Qty','Expiry date','Days left','Status'],batches().filter(x=>x.s!='Safe').map(x=>[x.p.name,x.b.q,fd(x.b.e),dt(x.d),bd(x.s,x.c)]),'expiry','No expiring or expired batches.'))+'<br>'+
+sec('Low-stock report','low',tbl(['Product','Current','Minimum','Status'],P.filter(p=>stk(p)[0]!='In Stock').map(p=>[p.name,tot(p),p.min,bd(...stk(p))]),'low','Nothing is low.'))+'<br>'+
+sec('Slow-moving report','slow',tbl(['Product','Stock','Sold in range','Last sale','Movement'],P.map(p=>[p,mv(p)]).filter(([p,v])=>['Slow-Moving','No Sales Recorded'].includes(v.s)).map(([p,v])=>[p.name,tot(p),v.u,fd(v.l),bd(v.s,v.c)]),'slow','Nothing is slow-moving.'))+'<br>'+
+sec('Sales report','sales',(dd.length?bars(dd.map(([d,v])=>[fd(d),Math.round(v)]),Math.max(...dd.map(x=>x[1]))):'')+tbl(['Date','Product','Qty','Total'],sl.sort((a,b)=>a.d<b.d?1:-1).map(x=>[fd(x.d),x.n,x.q,pz(x.t)]),'sales','No sales in this date range.'))+'<br>'+
+sec('Restocking history','restock',tbl(['Date','Product','Qty','Expiry'],rs.map(x=>[fd(x.d),x.n,x.q,fd(x.e)]),'restock','No restocking in this date range.'))};
+V.rep=()=>hd('Reports','Pick dates for the sales and restocking reports. Other reports show today’s stock.')+`<div class="tb"><div><label>From</label><input type="date" data-k="from" value="${X.from}"></div><div><label>To</label><input type="date" data-k="to" value="${X.to}"></div></div><div id="res">${repBody()}</div>`;
+V.prefs=()=>{const s=T();return hd('Settings','Change how alerts and movement are worked out.')+card('Rules',`<form data-f="set"><div class="r2">${[['crit','Critical when expiring within (days)'],['warn','Warning when expiring within (days)'],['win','Sales window (days)'],['fast','Fast-moving at (pcs sold in window)'],['norm','Normal-moving at (pcs sold in window)']].map(([k,l])=>`<div><label>${l}</label><input name="${k}" type="number" min="1" step="1" value="${s[k]}" required></div>`).join('')}</div><div class="acts"><button class="btn">Save settings</button></div></form>`)+'<br>'+card('Your data',`<p class="sub">Data is saved in this browser only, so it stays after refreshing.</p><div class="acts" style="justify-content:flex-start"><button class="btn s" data-a="reset">Reload sample data</button><button class="btn s" data-a="rmsample">Remove sample data</button><button class="btn d" data-a="clear">Delete everything</button></div>`)};
+function draw(){csvs={};$('#main').innerHTML=V[cur]();
+// count-up animation for numbers marked data-n (skipped when the user prefers reduced motion)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();(function f(t){const r=Math.min(1,(t-t0)/700);e.textContent=Math.round(n*r);if(r<1)requestAnimationFrame(f)})(t0)})}
+function go(){if(window.scStop)scStop();cur=(location.hash||'#dash').slice(1);if(!V[cur])cur='dash';document.body.classList.remove('nv');$('#nav').innerHTML=ORD.map(k=>NV.find(n=>n[0]==k)).map(([k,l,d])=>`${GR[k]?`<div class="gl">${GR[k]}</div>`:''}<a href="#${k}" class="${k==cur?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</a>`).join('');go.d?draw():($('#main').innerHTML='<div class="g">'+'<div class="sk"></div>'.repeat(4)+'</div>',setTimeout(draw,300));go.d=1;scrollTo(0,0)}
+/* ===== v2: sidebar order, barcode scanner, credit ledger, new dashboard ===== */
+NV.push(['scan','Barcode Scanner','M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8'],['cred','Customer Credit & Payments','M2 6h20v12H2zM2 10h20M6 15h4']);
+const ORD=['dash','prod','scan','exp','low','slow','rest','sales','cred','rep','prefs'],GR={dash:'Main',exp:'Inventory',sales:'Transactions',rep:'Analytics',prefs:'System'};
+// ---- Barcode scanner: camera scanning uses the html5-qrcode library ----
+let QR=null,camI=0,CAMS=[];
+const sMsg=(m,bad)=>{const e=$('#sm');if(e){e.textContent=m;e.style.background=bad?'var(--rd)':'';e.style.color=bad?'#7f1d1d':''}};
+async function scStop(){try{if(QR&&QR.isScanning)await QR.stop()}catch(e){}QR=null}
+async function scStart(){
+ if(!window.Html5Qrcode)return sMsg('The scanner library did not load (check your internet). Use manual entry instead.',1);
+ await scStop();
+ try{CAMS=await Html5Qrcode.getCameras();if(!CAMS.length)throw 0;
+  if(!scStart.d){scStart.d=1;const i=CAMS.findIndex(c=>/back|rear|environment/i.test(c.label));if(i>0)camI=i} // prefer the back camera
+  QR=new Html5Qrcode('rdr');
+  await QR.start({deviceId:{exact:CAMS[camI%CAMS.length].id}},{fps:10,qrbox:{width:260,height:140}},code=>{scStop();scShow(code)},()=>{});
+  sMsg('Camera is on. Hold the barcode inside the green frame.')
+ }catch(e){QR=null;sMsg('Could not start the camera. Allow camera permission in your browser. Cameras only work on HTTPS or localhost. You can still type the barcode.',1)}}
+function scShow(code){code=String(code).trim();const p=S.p.find(x=>x.bc==code),r=$('#sr');if(!r)return;
+ if(!p){r.innerHTML=`<div class="c"><h2>Barcode ${esc(code)} is not registered</h2><p class="sub">This product is not in your inventory yet.</p><button class="btn" data-a="newbc" data-code="${esc(code)}">Add as new product</button></div>`;return}
+ const e=ex(p);
+ r.innerHTML=`<div class="c"><div class="ok-i"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Product found</div><h2 style="margin-top:6px">${esc(p.name)}</h2><p>${esc(p.cat)} · ${peso(p.price)} · Stock ${tot(p)} / min ${p.min} ${bh(...stk(p))} ${bh(e.s,e.c)}</p><form data-f="rs"><input type="hidden" name="pid" value="${p.id}"><input type="hidden" name="c" value=""><input type="hidden" name="d" value="${addD(0)}"><div class="r2"><div><label>Quantity received</label><input name="q" type="number" min="1" step="1" required></div><div><label>Expiry date of this batch</label><input name="e" type="date" min="${addD(1)}"></div></div><div class="acts"><button class="btn">Quick restock</button></div></form></div>`}
+V.scan=()=>hd('Barcode Scanner','Scan a product to find it or restock it quickly.')+`<div class="g2">${card('Camera',`<div id="rdr"></div><div id="sm" class="note">Press “Start camera” and allow camera access when your browser asks.</div><div class="acts" style="justify-content:flex-start"><button class="btn" data-a="scs">Start camera</button><button class="btn s" data-a="scx">Stop</button><button class="btn s" data-a="scw">Switch camera</button></div><p class="sub" style="margin-top:10px">Works with common barcodes (EAN-13, UPC and more). Needs camera permission, and HTTPS or localhost.</p>`)}${card('Type the barcode instead',`<form data-f="man"><label>Barcode number</label><input name="code" inputmode="numeric" required><div class="acts"><button class="btn">Find product</button></div></form>`)}</div><div id="sr"></div>`;
+// ---- Customer credit ledger: balance = total credit - total payments ----
+const DUE=30,cn=id=>(S.cu.find(c=>c.id==id)||{}).name||'(deleted)';
+const cInfo=c=>{const L=S.cl.filter(x=>x.cid==c.id),cr=L.filter(x=>x.k=='credit'),cs=cr.reduce((a,x)=>a+x.amt,0),pd=L.filter(x=>x.k=='pay').reduce((a,x)=>a+x.amt,0),bal=Math.round((cs-pd)*100)/100,old=cr.map(x=>x.d).sort()[0];return{cs,pd,bal,L,od:bal>0&&old&&dl(old)<-DUE}}; // overdue = still owes and oldest credit is over 30 days old
+const cRow=x=>[fd(x.d),bd(x.k=='credit'?'Credit':'Payment',x.k=='credit'?'warn':'ok'),pz(x.amt),x.k=='pay'?x.m+(x.ref?' · Ref '+x.ref:''):x.note||''];
+V.cred=()=>{const R=S.cu.map(c=>[c,cInfo(c)]),out=R.reduce((a,[c,i])=>a+Math.max(0,i.bal),0),paid=R.reduce((a,[c,i])=>a+i.pd,0);
+return hd('Customer Credit & Payments','A notebook for “utang”. It only keeps records. It does not send or verify real GCash payments.',`<button class="btn" data-a="cu">+ Add customer</button>`)+
+`<div class="g">${kp('Total outstanding',peso(out),'Money customers still owe you')}${kp('Payments collected',peso(paid),'All payments you recorded')}${kp('Customers with balance',R.filter(([c,i])=>i.bal>0).length,'')}${kp('Overdue',R.filter(([c,i])=>i.od).length,'Still owes, oldest credit over '+DUE+' days')}</div>`+
+card('Customers',tbl(['Customer','Phone','Total credit','Paid','Balance','Status',''],R.map(([c,i])=>[c.name,c.ph||'—',pz(i.cs),pz(i.pd),pz(i.bal),i.od?bd('Overdue','bad'):i.bal>0?bd('Owes','warn'):bd('Paid up','ok'),{h:`<button class="btn s sm" data-a="cr" data-id="${c.id}">Add credit</button> <button class="btn sm" data-a="py" data-id="${c.id}">Payment</button> <button class="btn s sm" data-a="hist" data-id="${c.id}">History</button> <button class="btn s sm" data-a="cu" data-id="${c.id}">Edit</button>`,t:''}]),0,'No customers yet. Click “Add customer”.'))+'<br>'+
+card('Recent credit transactions',tbl(['Date','Customer','Type','Amount','Details'],S.cl.slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,8).map(x=>{const r=cRow(x);return[r[0],cn(x.cid),...r.slice(1)]}),0,'No transactions yet.'))};
+const cuForm=c=>{c=c||{};modal(c.id?'Edit customer':'Add customer',`<form data-f="cu"><input type="hidden" name="id" value="${c.id||''}"><label>Customer name</label><input name="n" value="${esc(c.name)}" required><label>Contact number (optional)</label><input name="ph" inputmode="tel" value="${esc(c.ph)}"><div class="acts"><button type="button" class="btn s" data-a="x">Cancel</button><button class="btn">Save</button></div></form>`)};
+const cForm=(id,k)=>{modal((k=='pay'?'Record payment · ':'Add credit · ')+esc(cn(id)),`<form data-f="cl"><input type="hidden" name="id" value="${id}"><input type="hidden" name="k" value="${k}"><p class="sub">Balance now: <b>${peso(cInfo(S.cu.find(c=>c.id==id)).bal)}</b></p><div class="r2"><div><label>Amount (₱)</label><input name="amt" type="number" min="0.01" step="0.01" required></div><div><label>Date</label><input name="d" type="date" value="${addD(0)}" max="${addD(0)}" required></div></div>${k=='pay'?`<label>Paid by</label><select name="m" onchange="this.form.ref.parentNode.hidden=this.value!='GCash'">${opts(['Cash','GCash','Other'])}</select><div hidden><label>GCash reference number (optional)</label><input name="ref"></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="ok" required style="width:auto;min-height:0"> I checked that I received this payment</label>`:`<label>What was bought? (optional)</label><input name="note">`}<div class="acts"><button type="button" class="btn s" data-a="x">Cancel</button><button class="btn">Save</button></div></form>`)};
+// ---- New dashboard: welcome + colored cards, then the older sections ----
+const oldDash=V.dash,ic={box:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',stack:'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',alert:'M12 3l10 18H2zM12 10v4M12 17.5v.01',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',x:'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9l-6 6M9 9l6 6',down:'M3 7l6 6 4-4 8 8M21 11v6h-6'};
+const kc=(s,l,v,d,i)=>`<div class="kc ${s}" title="${esc(d)}"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="${ic[i]}"/></svg></span><div class="kl">${l}</div><div class="k" data-n="${v}">${v}</div><div class="kd">${d}</div></div>`;
+V.dash=()=>{const P=S.p,h=new Date().getHours(),n=S.set.owner||'',rest=oldDash().split('<div class="g2">').slice(1).join('<div class="g2">'),
+ days=[...Array(7)].map((_,i)=>{const d=addD(i-6);return[fd(d).split(',')[0],Math.round(S.sales.filter(x=>x.d==d).reduce((a,x)=>a+x.t,0))]}),mx=Math.max(1,...days.map(x=>x[1])),low=P.filter(p=>stk(p)[0]!='In Stock');
+ return`<div class="wel"><div><h1>${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, ${esc(n||'store owner')}!</h1><p>${new Date().toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}. StockWise helps you watch expiry dates, stock and sales so less goes to waste.</p><p><input value="${esc(n)}" placeholder="Your name" aria-label="Your name" onchange="S.set.owner=this.value.trim();save();draw()"></p></div><div class="acts"><a class="btn" href="#sales">Record sale</a><a class="btn" href="#scan">Scan barcode</a><button class="btn" data-a="edit">Add product</button></div></div>`+
+ `<div class="g">${kc('s1','Total Products',P.length,'Items you sell','box')}${kc('s2','Total Stock',P.reduce((a,p)=>a+tot(p),0),'Pieces on your shelves','stack')}${kc('s3','Low Stock',low.length,'Need restocking soon','alert')}${kc('s4','Nearing Expiration',P.filter(p=>['Critical','Warning'].includes(ex(p).s)).length,'Expire within '+T().warn+' days','clock')}${kc('s5','Expired',P.filter(p=>ex(p).s=='Expired').length,'Remove from shelf','x')}${kc('s6','Slow-Moving',P.filter(p=>['Slow-Moving','No Sales Recorded'].includes(mv(p).s)).length,'Rarely sold','down')}</div>`+
+ `<div class="g2">${card('Sales overview (last 7 days, ₱)',bars(days,mx))}${card('Quick restocking',tbl(['Product','Stock',''],low.slice(0,5).map(p=>[p.name,tot(p)+' / '+p.min,{h:`<button class="btn sm" data-a="rs" data-id="${p.id}">Restock</button>`,t:''}]),0,'Nothing needs restocking.'))}</div><div class="g2">`+rest};
+const RES={prod:prodTbl,exp:expTbl,slow:slowTbl,rep:repBody};
+function toast(m,c){const t=$('#t');t.textContent=m;t.className=c||'';t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,3200)}
+const modal=(t,b)=>{$('#modal').innerHTML=`<div class="ov" data-a="x"><div class="md" role="dialog" aria-label="${esc(t)}"><h2>${t}</h2>${b}</div></div>`};
+const close=()=>$('#modal').innerHTML='';
+const ask=(m,a,k='Delete')=>{modal('Are you sure?',`<p>${m}</p><div class="acts"><button class="btn s" data-a="x">Cancel</button><button class="btn d" data-a="${a}" data-id="${ask.id||''}">${k}</button></div>`)};
+function pform(p){p=p||{};modal(p.id?'Edit product':'Add product',`<form data-f="prod"><input type="hidden" name="id" value="${p.id||''}"><label>Product name</label><input name="name" value="${esc(p.name)}" required><div class="r2"><div><label>Category</label><select name="cat">${opts(CATS,p.cat)}</select></div><div><label>Selling price (₱)</label><input name="price" type="number" min="0.01" step="0.01" value="${p.price??''}" required></div><div><label>Purchase cost (₱, optional)</label><input name="cost" type="number" min="0" step="0.01" value="${p.cost??''}"></div><div><label>Barcode (optional)</label><input name="bc" inputmode="numeric" value="${esc(p.bc)}"></div><div><label>Minimum stock level</label><input name="min" type="number" min="0" step="1" value="${p.min??5}" required></div>${p.id?'':`<div><label>Stock on hand</label><input name="q" type="number" min="0" step="1" value="0" required></div><div><label>Expiry date (if any)</label><input name="e" type="date"></div>`}</div><label>Description (optional)</label><input name="desc" value="${esc(p.desc)}"><div class="acts"><button type="button" class="btn s" data-a="x">Cancel</button><button class="btn">Save</button></div></form>`)}
+const H={};
+H.prod=f=>{const id=f.get('id'),name=f.get('name').trim(),price=+f.get('price'),min=+f.get('min'),cost=f.get('cost')===''?null:+f.get('cost');
+if(!name)return toast('Please enter a product name.','bad');const bc=(f.get('bc')||'').trim();if(bc&&S.p.some(x=>x.bc==bc&&x.id!=id))return toast('That barcode already belongs to another product.','bad');if(!(price>0))return toast('Price must be more than ₱0.','bad');if(!Number.isInteger(min)||min<0)return toast('Minimum stock must be a whole number.','bad');if(cost!==null&&!(cost>=0))return toast('Cost cannot be negative.','bad');
+if(id){const p=S.p.find(x=>x.id==id);Object.assign(p,{name,bc,cat:f.get('cat'),price,cost,min,desc:f.get('desc')});log('Updated product: '+name)}
+else{const q=+f.get('q'),e=f.get('e');if(!Number.isInteger(q)||q<0)return toast('Stock must be a whole number.','bad');if(e&&dl(e)<0&&!confirm_ok())return;S.p.push({id:uid(),name,bc,cat:f.get('cat'),desc:f.get('desc'),price,cost,min,added:addD(0),b:q>0?[{id:uid(),q,e}]:[]});log('Added product: '+name)}
+close();commit();toast('Product saved.')};
+const confirm_ok=()=>{toast('That expiry date has already passed.','bad');return false};
+H.cnt=f=>{const p=S.p.find(x=>x.id==f.get('id'));for(const b of p.b){const v=f.get('b_'+b.id);if(v===null)continue;if(!/^\d+$/.test(v))return toast('Counts must be whole numbers.','bad');b.q=+v}log('Adjusted stock count: '+p.name);close();commit();toast('Stock counts updated.')};
+H.sale=f=>{const p=S.p.find(x=>x.id==f.get('pid')),q=+f.get('q'),d=f.get('d');if(!p)return toast('Choose a product first.','bad');if(!Number.isInteger(q)||q<1)return toast('Enter a quantity of 1 or more.','bad');if(q>avail(p))return toast('Only '+avail(p)+' available (expired stock cannot be sold).','bad');
+let n=q;live(p).filter(b=>!b.e||dl(b.e)>=0).sort((a,b)=>(a.e||'9')<(b.e||'9')?-1:1).forEach(b=>{const t=Math.min(b.q,n);b.q-=t;n-=t});S.sales.push({id:uid(),pid:p.id,n:p.name,q,d,t:q*p.price});log(`Sold ${q} × ${p.name}`);commit();toast('Sale recorded. Stock updated.')};
+H.rs=f=>{const p=S.p.find(x=>x.id==f.get('pid')),q=+f.get('q'),e=f.get('e'),d=f.get('d'),c=f.get('c');if(!p)return toast('Choose a product first.','bad');if(!Number.isInteger(q)||q<1)return toast('Enter a quantity of 1 or more.','bad');if(e&&dl(e)<0)return toast('Do not restock expired items: that expiry date has passed.','bad');
+const b=p.b.find(x=>(x.e||'')==e);b?b.q+=q:p.b.push({id:uid(),q,e});if(c!=='')p.cost=+c;S.rs.push({id:uid(),pid:p.id,n:p.name,q,e,d,c:c===''?null:+c});log(`Restocked ${q} × ${p.name}`);commit();toast('Stock added.')};
+H.set=f=>{const s={};['crit','warn','win','fast','norm'].forEach(k=>s[k]=+f.get(k));if(Object.values(s).some(v=>!Number.isInteger(v)||v<1))return toast('Use whole numbers of 1 or more.','bad');if(s.crit>=s.warn)return toast('Critical days must be fewer than Warning days.','bad');if(s.norm>=s.fast)return toast('Normal-moving must be lower than fast-moving.','bad');S.set={...s,owner:S.set.owner};save();draw();toast('Settings saved.')};
+const A={menu:()=>document.body.classList.toggle('nv'),x:(e,t)=>{if(e.target==t||t.tagName=='BUTTON')close()},
+edit:(e,t)=>pform(S.p.find(p=>p.id==t.dataset.id)),
+view:(e,t)=>{const p=S.p.find(x=>x.id==t.dataset.id),m=mv(p);modal(esc(p.name),`<p class="sub">${esc(p.cat)} · ${peso(p.price)}${p.cost!=null?' · cost '+peso(p.cost):''} · added ${fd(p.added)}${p.desc?'<br>'+esc(p.desc):''}</p><p>${bh(...stk(p))} ${bh(m.s,m.c)}</p><form data-f="cnt"><input type="hidden" name="id" value="${p.id}">${p.b.length?tbl(['Batch expiry','Status','Count'],p.b.slice().sort((a,b)=>(a.e||'9')<(b.e||'9')?-1:1).map(b=>[b.e?fd(b.e):'No expiry',b.e?bd(...est(dl(b.e))):'—',{h:`<input name="b_${b.id}" type="number" min="0" step="1" value="${b.q}" style="width:90px" aria-label="Batch count">`,t:b.q}])):'<div class="empty">No stock. Use Restocking to add some.</div>'}<p class="sub" style="margin-top:8px">Fix a wrong count by editing it here (set 0 to remove a batch).</p><div class="acts"><button type="button" class="btn s" data-a="x">Close</button>${p.b.length?'<button class="btn">Save counts</button>':''}</div></form>`)},
+del:(e,t)=>{ask.id=t.dataset.id;ask('Delete “'+esc(S.p.find(p=>p.id==ask.id).name)+'” and its stock? Sales history stays.','del2')},
+del2:(e,t)=>{const p=S.p.find(x=>x.id==t.dataset.id);S.p=S.p.filter(x=>x!=p);log('Deleted product: '+p.name);close();commit();toast('Product deleted.')},
+wo:(e,t)=>{const p=S.p.find(x=>x.id==t.dataset.p),b=p.b.find(x=>x.id==t.dataset.b);log(`Removed ${b.q} expired × ${p.name}`);b.q=0;commit();toast('Expired stock removed.')},
+rs:(e,t)=>{X.pre=t.dataset.id;location.hash='rest'},
+csv:(e,t)=>{const r=csvs[t.dataset.k];if(!r)return toast('Nothing to export yet.','bad');const c=r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),fn='stockwise-'+t.dataset.k+'-'+addD(0)+'.csv';
+if(DL)DL.save({filename:fn,data:new Blob([c],{type:'text/csv'})}).then(()=>toast('CSV ready.'),x=>x&&x.code!='declined'&&toast('Could not save the file.','bad'));else modal('Copy your CSV',`<p class="sub">Downloads are not available here. Copy this text into a file named ${esc(fn)}.</p><textarea rows="10" readonly onfocus="this.select()">${esc(c)}</textarea><div class="acts"><button class="btn" data-a="x">Close</button></div>`)},
+reset:()=>ask('Reload the sample products? Your own products stay.','reset2','Reload'),
+reset2:()=>{const n=seed();S.p=S.p.filter(p=>!p.sample).concat(n.p);S.sales=S.sales.filter(x=>!x.sample).concat(n.sales);close();commit();toast('Sample data reloaded.')},
+rmsample:()=>ask('Remove all sample products and sample sales?','rm2','Remove'),
+rm2:()=>{S.p=S.p.filter(p=>!p.sample);S.sales=S.sales.filter(x=>!x.sample);S.act=[];close();commit();toast('Sample data removed.')},
+clear:()=>ask('Delete ALL products, sales and history? This cannot be undone.','clr2','Delete everything'),
+clr2:()=>{S={p:[],sales:[],rs:[],act:[],set:S.set};close();commit();toast('All data deleted.')}};
+// ---- v2 handlers (scanner + ledger) ----
+Object.assign(A,{scs:()=>scStart(),scx:()=>{scStop();sMsg('Camera stopped.')},scw:()=>{camI++;scStart()},newbc:(e,t)=>pform({bc:t.dataset.code}),
+cu:(e,t)=>cuForm(S.cu.find(c=>c.id==t.dataset.id)),cr:(e,t)=>cForm(t.dataset.id,'credit'),py:(e,t)=>cForm(t.dataset.id,'pay'),
+hist:(e,t)=>{const c=S.cu.find(x=>x.id==t.dataset.id);modal(esc(c.name),tbl(['Date','Type','Amount','Details'],cInfo(c).L.sort((a,b)=>a.d<b.d?1:-1).map(cRow),0,'No transactions yet.')+`<div class="acts"><button class="btn" data-a="x">Close</button></div>`)}});
+Object.assign(H,{man:f=>scShow(f.get('code')),
+cu:f=>{const n=f.get('n').trim(),ph=f.get('ph').trim(),id=f.get('id');if(!n)return toast('Please enter a name.','bad');if(id)Object.assign(S.cu.find(c=>c.id==id),{name:n,ph});else S.cu.push({id:uid(),name:n,ph});log('Customer saved: '+n);close();commit();toast('Customer saved.')},
+cl:f=>{const id=f.get('id'),k=f.get('k'),amt=Math.round(+f.get('amt')*100)/100;if(!(amt>0))return toast('Enter an amount above ₱0.','bad');
+ if(k=='pay'){const bal=cInfo(S.cu.find(c=>c.id==id)).bal;if(amt>bal)return toast('That is more than the balance of '+peso(bal)+'.','bad')} // no advance payments
+ S.cl.push({id:uid(),cid:id,k,amt,d:f.get('d'),note:f.get('note')||'',m:f.get('m')||'',ref:f.get('m')=='GCash'?(f.get('ref')||'').trim():''});log((k=='pay'?'Payment from ':'Credit for ')+cn(id)+': '+peso(amt));close();commit();toast(k=='pay'?'Payment recorded.':'Credit recorded.')}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](e,t)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;H[f.dataset.f]&&H[f.dataset.f](new FormData(f))});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;X[k]=e.target.value;if(RES[cur]&&$('#res'))$('#res').innerHTML=RES[cur]()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+addEventListener('hashchange',go);go();
+</script></body></html>
